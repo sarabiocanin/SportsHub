@@ -1,0 +1,151 @@
+<header class="header">
+  <div class="left-menu">
+    <a class="meni" (click)="pocetna()">Pocetna</a>
+    <div class="dropdown">
+    <a class="meni">Meni</a>
+
+<div class="dropdown-content">
+  <div class="option" (click)="scrollTo('objekti')">TOP Objekti</div>
+  <div class="option" (click)="scrollTo('topAkcije')">Najbolje akcije</div>
+  <div class="option" (click)="scrollTo('pretraga')">Pretraga objekata</div>
+</div>
+  </div>
+  </div>
+    <div class="right-menu" >
+        <a class="login" (click)="login()">Uloguj se!</a>
+        <a class="login" (click)="register()">Registruj se!</a>
+    </div>
+</header>
+
+<div class="body"> 
+
+    <div class="sekcija">
+      <h2 class="naslov-sekcije" id="objekti">Najbolje ocenjeni objekti</h2>
+
+      <div class="objekti-grid">
+        @for (n of topObjekti; track n.maticniBroj) {
+          @if(n.status=="odobreno")
+          {<div class="objekat-card">
+            <h3>{{ n.naziv }}</h3>
+            <p>
+              <strong>Adresa:</strong><br>
+              {{ n.adresa }}
+            </p>
+            <button (click)="detalji(n)">
+              Prikaži detalje
+            </button>
+          </div>}
+        } 
+      </div>
+    </div>
+
+    <div class="sekcija">
+      <h2 class="naslov-sekcije" id="topAkcije">Najbolje akcije</h2>
+      <div class="objekti-grid">
+        @for (a of topAkcije; track a.proizvodId; let i = $index) {
+          @if(isAkcijaAktivna(a.akcija))
+          {@if(i<3){
+            <div class="objekat-card">
+            <h3>{{ a.proizvodNaziv }}</h3>
+            @if(a.proizvodSlike.length > 0) {
+              <div class="gallery-wrapper">
+                <button class="arrow left" (click)="prev(a.proizvodSlike, a.proizvodId)">&#10094;</button>
+                <div class="gallery">
+                  <img [src]="getCurrentSlika(a.proizvodSlike, a.proizvodId)" class="img" alt="Slika proizvoda">
+                </div>
+                <button class="arrow right" (click)="next(a.proizvodSlike, a.proizvodId)">&#10095;</button>
+              </div>
+            }
+            <p> <strong>Akcija:</strong> {{ a.akcija.naziv }}</p>
+            <p> <strong>U objektu: </strong> {{ a.objekatNaziv }}</p>
+            <p> <strong>Stara cena: </strong> {{ a.proizvodCena }}<p> 
+            @if(a.akcija.procenat>0)
+            {<p> <strong>Nova cena: </strong> {{ a.proizvodCena - a.proizvodCena * a.akcija.procenat / 100 }}</p>}
+            @else
+            {<p> <strong>Nova cena: </strong> {{ a.proizvodCena - a.akcija.fiksni }}</p>}
+            <p><strong> {{ a.akcija.odDatum | date:'dd.MM.yyyy' }} - {{ a.akcija.doDatum | date:'dd.MM.yyyy' }} </strong></p>
+          </div>
+        }}
+      }
+      </div>
+    </div>
+ 
+    <div class="sekcija">
+      <h2 class="naslov-sekcije" id="pretraga">Pretraga objekata</h2>
+      <div class="pretraga-forma">
+        <div class="polje">
+          <label for="naziv">Naziv:</label>
+          <input type="text" id="naziv" [(ngModel)]="selectedNaziv">
+        </div>
+        <div class="polje">
+          <label for="grad">Grad:</label>
+          <select id="grad" [(ngModel)]="selectedGrad">
+            <option value="">Svi gradovi</option>
+            @for (g of gradovi; track g) {
+              <option value="{{ g }}">{{ g }}</option>
+            }
+          </select>
+        </div>
+        <div class="polje">
+          <label for="sport">Sport:</label>
+          <select id="sport" [(ngModel)]="selectedSport"> 
+            <option value="">Svi sportovi</option>
+            @for (s of sportovi; track s) {
+              <option value="{{ s.naziv }}">{{ s.naziv }}</option>
+            }
+          </select>
+        </div>
+        <div class="polje">
+          <label for="tip">Tip objekta:</label>
+          <select id="tip" [(ngModel)]="selectedTip">
+                <option value="">Svi tipovi</option>
+                <option value="otvoren">Otvoren teren</option>
+                <option value="zatvoren">Zatvoren teren</option>
+                <option value="hala">Hala</option>
+                <option value="dvorana">Dvorana</option>
+                <option value="sala">Sala</option>>
+          </select>
+        </div>
+        <button class="pretraga-button" (click)="pretrazi()">Pretraži</button>
+      </div>
+      <table>
+        @if(pronadjeniObjekti.length === 0) {
+          <tr>
+            <td colspan="3" class="empty-message">
+              Nema objekata koji odgovaraju zadatim kriterijumima.
+            </td>
+          </tr>
+        }@else{
+            <tr>
+                  <td (click)="sortirajPoNazivu()" class="sortable">
+                    Naziv
+                    @if(sortAsc){
+                      ↑
+                    } @else {
+                      ↓
+                    }
+                  </td>
+                  <td (click)="sortirajPoGradu()" class="sortable">
+                    Grad
+                    @if(sortAsc){
+                      ↑
+                    } @else {
+                      ↓
+                    }
+                  </td>
+              <td>Detalji</td>
+            </tr> 
+            @for(n of pronadjeniObjekti; track n.maticniBroj){
+              @if(n.status=="odobreno")
+                {<tr>
+                  <td>{{n.naziv}}</td>
+                  <td>{{n.adresa}}</td>
+                  <td> <button (click)="detalji(n)">Prikazi detalje</button></td>
+                </tr>}
+            }
+          }
+          </table>
+
+    </div>
+</div>
+

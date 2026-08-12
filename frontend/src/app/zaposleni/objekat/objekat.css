@@ -1,0 +1,199 @@
+
+.register-forma {
+  width: 80%;
+  margin: 60px auto;
+  background-color: #dae4a6;
+  padding: 25px 30px; 
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.25);
+  font-family: Arial, sans-serif;
+  color: #002100;
+}
+
+.register-forma h3 {
+  text-align: center;
+  color: #004000;
+  margin-bottom: 20px;
+}
+
+.register-forma input,
+.register-forma select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  border: 1px solid #999;
+  font-size: 14px;
+}
+
+
+.register-button {
+  width: 100%;
+  background-color: #005000;
+  color: white;
+  font-weight: bold;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.1s;
+  margin: 4px;
+}
+
+.register-button-pola {
+  width: 48%;
+  background-color: #005000;
+  color: white;
+  font-weight: bold;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.1s;
+  margin: 4px;
+}
+
+.register-button:hover:not(:disabled),
+.register-button-pola:hover:not(:disabled)
+ {
+  background-color: #007000;
+  transform: scale(1.03);
+}
+
+.register-button:disabled,
+.register-button:disabled-pola {
+  background-color: gray;
+  cursor: not-allowed;
+}
+
+.dropdown {
+  position: relative;
+  width: 100%;
+  font-family: Arial, sans-serif;
+}
+
+/* dugme */
+.dropdown-btn {
+  width: 100%;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #005000, #007a33);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+  margin: 3px;
+}
+
+.dropdown-btn:hover { 
+  transform: scale(1.02);
+  box-shadow: 0 4px 12px rgba(0, 80, 0, 0.3);
+}
+
+/* lista */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+
+  background: white;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+
+  overflow: hidden;
+  z-index: 1000;
+}
+
+/* otvaranje */
+.dropdown:hover .dropdown-content {
+  display: block;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+/* opcije */
+.option {
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.option:hover {
+  background: #e8f5e9;
+}
+
+/* selektovano */
+.option.selected {
+  background: #005000;
+  color: white;
+  font-weight: bold;
+}
+
+/* animacija */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+.register-teren {
+  width: 80%;
+  margin: 60px auto;
+  background-color: rgba(255,255,255,0.6);
+  padding: 25px 30px; 
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.25);
+  font-family: Arial, sans-serif;
+  color: #002100;
+}
+
+.register-teren h2 {
+  text-align: left;
+  color: #004000;
+  margin-bottom: 15px;
+}
+
+.register-teren input,
+.register-teren select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  border: 1px solid #999;
+  font-size: 14px;
+}
+
+/* GALERIJA */
+
+.slika-container {
+  position: relative;
+  display: inline-block;
+}
+
+.obrisi-btn {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+
+  opacity: 0;
+  transition: opacity 0.2s;
+
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.slika-container:hover .obrisi-btn {
+  opacity: 1;
+}

@@ -1,0 +1,270 @@
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding-top: 40px; 
+    padding-bottom: 40px; 
+    background-color: #dae4a6;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 40px;
+  background-color: #005000;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0 20px;
+}
+
+.left-menu {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-right: auto;
+}
+
+.right-menu {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+    .meni {
+      color: white !important;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .meni:hover {
+      color: #001100 !important;
+    }
+
+    .home {
+        color: white !important;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    .home:hover {
+        color: #001100 !important;
+    }
+
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 40px;
+    background-color: #005000;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+/* TABELE */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+  margin-top: 0px;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+tr:first-child {
+  background-color: #005000;
+  color: white;
+  font-weight: bold;
+}
+
+td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  text-align: center;
+}
+
+tr:not(:first-child):hover {
+  background-color: #f2f8f2;
+}
+
+/* Kalendar */
+.fc table {
+  border-collapse: separate !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+}
+
+.fc tr:first-child {
+  background-color: transparent !important;
+  color: inherit !important;
+  font-weight: inherit !important;
+}
+
+.fc td {
+  padding: 0 !important;
+  border-bottom: none !important;
+  text-align: inherit !important;
+}
+
+.fc tr:not(:first-child):hover {
+  background-color: transparent !important;
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+
+  min-width: 180px;
+
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  z-index: 1000;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.option {
+  padding: 12px 15px;
+  cursor: pointer;
+  color: #005000;
+  font-weight: bold;
+  transition: background-color 0.2s;
+}
+
+.option:hover {
+  background-color:  #dae4a6;
+}
+
+button {
+  background-color: #005000;
+  color: white;
+  border: none;
+  padding: 8px 30px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  margin: 5px;
+}
+
+button:hover {
+  background-color: #007000;
+}
+
+/* FORME */
+
+.register-forma {
+  width: 80%;
+  margin: 60px auto;
+  background-color: #dae4a6;
+  padding: 25px 30px; 
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.25);
+  font-family: Arial, sans-serif;
+  color: #002100;
+}
+
+.register-forma h3 {
+  text-align: center;
+  color: #004000;
+  margin-bottom: 20px;
+}
+
+.register-forma input,
+.register-forma select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  border: 1px solid #999;
+  font-size: 14px;
+}
+
+
+/* SEKCIJE */
+.body > div  {
+  background-color: rgba(255,255,255,0.6);
+  padding: 3%;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.naslov-sekcije {
+  margin: 0 0 1% 0;
+  padding: 0.6% 1%;
+
+  color: #005000;
+  font-size: 1.5rem;
+  font-weight: bold;
+
+  border-left: 6px solid #005000;
+  background-color: rgba(0, 80, 0, 0.08);
+  border-radius: 0 6px 6px 0;
+}
+
+.gallery-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.gallery {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+
+.img {
+  width:min(200px, 22vw);
+  height: min(200px, 22vw);
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.arrow {
+  background: #005000;
+  color: white;
+  border: none;
+  font-size: 28px;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 6px;
+  height: 60px;
+  width: 30px;
+  align-items: center;
+}
+
+.arrow:hover {
+  background: #007000;
+}
+
+.proizvod-slika {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 6px;
+}

@@ -1,0 +1,89 @@
+<header class="header">
+    <div class="left-menu">
+        <a class="meni" (click)="homepage()">Pocetna</a>
+    </div>
+    <div class="right-menu">
+        <a class="meni" (click)="nazad()">Nazad!</a>
+      <a class="meni" (click)="logout()">Izloguj se!</a>
+    </div>
+</header>
+
+<div class="register-forma">
+  <h3>Korisnik</h3>
+
+  Korisničko ime:
+  <input type="text" [(ngModel)]="user.username" name="username" disabled="true"> <br/>
+
+  Ime:
+  <input type="text" [(ngModel)]="user.firstname" name="firstname"> <br/>
+
+  Prezime:
+  <input type="text" [(ngModel)]="user.lastname" name="lastname"> <br/>
+
+  Slika:
+  <img src={{user.photo}} width="10%" height="10%"><br/>
+
+    <div class="upload-form">
+      <label for="photo">Promeni profilnu sliku:</label> <input type="file"  accept="image/*"  (change)="onFileSelect($event)"><br/>
+    </div>
+
+  Mejl:
+  <input type="email" [(ngModel)]="user.mail" name="mejl"> <br/>
+
+  Kontakt:
+  <input type="text" [(ngModel)]="user.phone" name="phone"> <br/>
+
+Odabrani sportovi:
+
+@for (s of user.sports; track s) {
+
+  @if(!sportovi.includes(s)) {
+    <ul>
+      <li>
+        <span style="color: #ff7043;">
+          {{s}}: Sport više nije dostupan
+        </span>
+      </li>
+    </ul>
+  } @else {
+    <ul>
+      <li>{{s}}</li>
+    </ul>
+  }
+
+}
+
+<span style="color: #001000;">{{sportMess}}</span> <br/>
+
+<div class="dropdown">
+  <button class="dropdown-btn">
+    Izaberi sportove
+  </button>
+
+  <div class="dropdown-content">
+    @for (s of sportovi; track s) {
+      <div
+        class="option"
+        (click)="toggleSport(s)"
+        [class.selected]="sportsNovi.includes(s)"
+      >
+        {{ s }}
+      </div>
+    }
+  </div>
+</div>
+
+<button
+  class="register-button"
+  (click)="promeniLozinku()">
+  Promeni lozinku!
+</button> <br/>
+
+  <button
+  class="register-button"
+  (click)="sacuvaj()">
+  Sacuvaj promene!
+</button> <br/>
+<span style="color: #001000;">{{messSacuvaj}}</span> <br/>
+
+</div>

@@ -1,0 +1,75 @@
+.body {
+    margin-top: 5%;
+    padding: 1%;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.proizvod-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 16px;
+    column-gap: 16px;
+}
+
+.proizvod-card {
+    background-color: white;
+    border: 1px solid #dcdcdc;
+    border-radius: 6px;
+    padding: 6%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}   
+
+.proizvod-card:hover {
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+.proizvod-card h3 {
+    margin: 0 0 15px 0;
+    color: #2c3e50;
+
+    font-size: clamp(20px, 1.5vw, 20px);
+
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+.proizvod-card p {
+    margin: 0 0 15px 0;
+    color: #555;
+
+    font-size: clamp(14px, 1.5vw, 20px);
+
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.dugmad {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.dugmad button {
+    flex: 1;
+    min-width: 150px;
+}
+
+.proizvod-card button {
+  background-color: #005000;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.2s ease;
+}
+
+.proizvod-card button:hover {
+    background-color: #007000;
+}

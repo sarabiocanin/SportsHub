@@ -1,0 +1,98 @@
+<header class="header">
+  <div class="left-menu">
+    <a class="meni" (click)="pocetna()">Pocetna</a>
+  </div>
+
+  <div class="right-menu">
+    <a class="meni" (click)="nazad()">Nazad!</a>
+    <a class="meni" (click)="logout()">Izloguj se!</a>
+  </div>
+</header> 
+
+<div class="register-forma">
+    <button (click)="izvestajTeren()">Izvestaj terena</button>
+  <select [(ngModel)]="godina" name="godina">
+    <option value="2026">2026</option>
+    <option value="2027">2027</option>
+    <option value="2028">2028</option>
+    <option value="2029">2029</option>
+    <option value="2030">2030</option>
+  </select>
+  <select [(ngModel)]="mesec" name="mesec">
+    <option value="1">Januar</option>
+    <option value="2">Februar</option>
+    <option value="3">Mart</option>
+    <option value="4">April</option>
+    <option value="5">Maj</option>
+    <option value="6">Jun</option>
+    <option value="7">Jul</option>
+    <option value="8">Avgust</option>
+    <option value="9">Septembar</option>
+    <option value="10">Oktobar</option>
+    <option value="11">Novembar</option>
+    <option value="12">Decembar</option>
+  </select>
+  <h3>Tereni</h3>    
+Tereni: 
+    <table>
+        <tr>
+            <td>Ime</td>
+            <td>Sport</td>
+            <td>Opis opreme</td>
+            <td>Kapacitet</td>
+            <td>Tip</td>
+            <td>Uredi</td>
+            <td>Obrisi</td>
+        </tr>
+        @if(objekat.tereni && objekat.tereni.length == 0){
+            <tr>
+                <td colspan="5">Objekat nema ni jedan teren</td>
+            </tr>
+        }
+        @for(t of objekat.tereni; track t._id){
+            <tr>
+                <td><input type="text" [(ngModel)]="t.ime"></td>
+                <td><select [(ngModel)]="t.sport">
+                    @for(s of dostupniSportovi; track $index){
+                        <option [ngValue]="s">{{ s }}</option>
+                    }
+                </select></td>
+                <td><input type="text" [(ngModel)]="t.opis" maxlength="300"></td>
+                <td><input type="number" [(ngModel)]="t.kapacitet"></td>
+                <td><select [(ngModel)]="t.tip">
+                    <option value="otvoren">Otvoren teren</option>
+                    <option value="zatvoren">Zatvoren teren</option>
+                    <option value="hala">Hala</option>
+                    <option value="dvorana">Dvorana</option>
+                    <option value="sala">Sala</option>
+                </select></td>
+                <td><button (click)="uredi(t)">Uredi</button></td>
+                <td><button (click)="obrisi(t._id)">Obrisi</button></td>
+            </tr>
+        }
+    </table> 
+    <button (click)="openForma()">Dodaj teren</button>
+    @if(isForma){
+        <div class="register-teren">
+            <h3>Nov teren</h3>
+            Ime terena: <input type="text" [(ngModel)]="ime"><br>
+            Opis opreme: <input type="text" [(ngModel)]="opis" maxlength="300"><br>
+            Kapacitet: <input type="number" [(ngModel)]="kapacitet"><br>
+            Tip terena: <select [(ngModel)]="tip">
+                <option value="otvoren">Otvoren teren</option>
+                <option value="zatvoren">Zatvoren teren</option>
+                <option value="hala">Hala</option>
+                <option value="dvorana">Dvorana</option>
+                <option value="sala">Sala</option>
+            </select>
+            Sport: <select [(ngModel)]="sport">
+                @for(s of dostupniSportovi; track $index){
+                    <option [ngValue]="s">{{ s }}</option>
+                }
+            </select>
+            <button (click)="novTeren()">Sacuvaj</button>
+            {{novTerenPotuka}}
+        </div>
+    }
+  
+</div>

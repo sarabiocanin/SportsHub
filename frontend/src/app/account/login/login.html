@@ -1,0 +1,25 @@
+ <header class="header">
+  <div class="left-menu">
+    <a class="meni" (click)="homepage()">Pocetna</a>
+  </div>
+    <div class="right-menu" >
+        <a class="meni" (click)="register()">Registruj se!</a>
+        <a class="meni" (click)="nazad()">Nazad</a>
+    </div>
+</header>
+<div class="body">
+  <div class="login-forma">
+  Korisničko ime: 
+  <input type="text" name="username" [(ngModel)]="username"> <br/>
+
+  Lozinka: 
+  <input type="password" name="password" [(ngModel)]="password"> <br/>
+
+  <button class="login-button" (click)="login()">Uloguj se!</button><br/>
+  <span style="color: #001100;">{{message}}</span> <br>
+  <a class="klik" (click)="zaboravljena()">Zaboravljena lozinka?</a>
+</div>
+
+</div>
+
+

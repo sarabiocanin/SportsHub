@@ -1,0 +1,97 @@
+<header class="header">
+  <div class="left-menu">
+    <span style="color: white;">Prikaz objekta</span>
+  </div>
+ 
+  <div class="right-menu">
+    <a class="meni" (click)="nazad()">Nazad!</a>
+    <a class="meni" (click)="logout()">Izloguj se!</a>
+  </div>
+</header>
+
+<div class="register-forma">
+  <h3>Objekat</h3>  
+
+    Naziv:<input type="text" [(ngModel)]="objekat.naziv"  disabled="true"/><br />
+    Adresa:<input type="text" [(ngModel)]="objekat.adresa" disabled="true"/><br />
+    Maticni broj:<input type="text" [(ngModel)]="objekat.maticniBroj" disabled="true"/><br />
+    PIB:<input type="text" [(ngModel)]="objekat.pib" disabled="true"/><br />
+    Zaposleni: 
+    <table>
+        <tr>
+            <td>Ime</td>
+            <td>Prezime</td>
+            <td>Prikaz</td>
+        </tr>
+        @for(z of mojiZaposlini; track z.username){
+            <tr>
+                <td>{{z.firstname}}</td>
+                <td>{{z.lastname}}</td>
+                <td><button (click)="prikaziZaposlenog(z)">Prikazi</button></td>
+            </tr>
+
+        }
+    </table>
+    Status:<input type="text" [(ngModel)]="objekat.status" disabled="true"/><br />
+  <button
+    class="register-button-pola"
+    (click)="odobri()"
+    [disabled]="!imaTeren()">
+    Odobri objekat!
+  </button>
+
+  <button
+    class="register-button-pola"
+    (click)="odbij()">
+    Odbij objekat!
+  </button>
+  <br />
+{{messStatus}}<br>
+  Radno vreme: <br>
+  <div class="radno-vreme-wrapper">
+  
+  <!-- Radni dani -->
+  <div class="radno-kartica">
+    Radni dani:
+
+    <div>Pon: {{ objekat.workingHours?.pon?.open }} - {{ objekat.workingHours?.pon?.close }}</div>
+    <div>Uto: {{ objekat.workingHours?.uto?.open }} - {{ objekat.workingHours?.uto?.close }}</div>
+    <div>Sre: {{ objekat.workingHours?.sre?.open }} - {{ objekat.workingHours?.sre?.close }}</div>
+    <div>Čet: {{ objekat.workingHours?.cet?.open }} - {{ objekat.workingHours?.cet?.close }}</div>
+    <div>Pet: {{ objekat.workingHours?.pet?.open }} - {{ objekat.workingHours?.pet?.close }}</div>
+  </div>
+
+  <!-- Vikend -->
+  <div class="radno-kartica">
+    Vikend:
+
+    <div>Sub: {{ objekat.workingHours?.sub?.open }} - {{ objekat.workingHours?.sub?.close }}</div>
+    <div>Ned: {{ objekat.workingHours?.ned?.open }} - {{ objekat.workingHours?.ned?.close }}</div>
+  </div>
+  </div>
+  Tereni: <br>
+  <table>
+        <tr>
+            <td>Ime</td>
+            <td>Sport</td>
+            <td>Opis opreme</td>
+            <td>Kapacitet</td>
+            <td>Tip</td>
+        </tr>
+        @if(objekat.tereni && objekat.tereni.length == 0){
+            <tr>
+                <td colspan="4">Objekat nema ni jedan teren</td>
+            </tr>
+        }
+        @for(t of objekat.tereni; track t._id){
+            <tr>
+                <td>{{t.ime}}</td>
+                <td>{{t.sport}}</td>
+                <td>{{t.opis}}</td>
+                <td>{{t.kapacitet}}</td>
+                <td>{{t.tip}}</td>
+            </tr>
+        }
+    </table>
+
+</div>

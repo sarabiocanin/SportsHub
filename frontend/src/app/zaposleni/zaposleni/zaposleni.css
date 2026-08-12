@@ -1,0 +1,97 @@
+ .login {
+  color: white !important;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.login:hover {
+  color: #001100 !important;
+}
+
+.body {
+  margin-top: 5%;
+  padding: 1%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+
+
+.register-forma h3 {
+  text-align: center;
+  color: #004000;
+  margin-bottom: 20px;
+}
+
+.register-forma input,
+.register-forma select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  border: 1px solid #999;
+  font-size: 14px;
+}
+
+.rules {
+  list-style-type: none;
+  padding-left: 0;
+  margin: 6px 0 12px 0;
+}
+
+.register-button {
+  width: 100%;
+  background-color: #005000;
+  color: white;
+  font-weight: bold;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.1s;
+  margin: 3px;
+}
+
+.register-button:hover:not(:disabled) {
+  background-color: #007000;
+  transform: scale(1.03);
+}
+
+.register-button:disabled {
+  background-color: gray;
+  cursor: not-allowed;
+}
+
+/*---------------------------------kalendar---------------------------------*/
+
+:host ::ng-deep .fc {
+  background: #fff;
+}
+
+:host ::ng-deep .fc-col-header-cell {
+  background-color: #004000;
+}
+
+:host ::ng-deep .fc-col-header-cell-cushion,
+:host ::ng-deep .fc-col-header-cell a {
+  color: #fff !important;
+  text-decoration: none !important;
+  cursor: default !important;
+  pointer-events: none;
+}
+
+:host ::ng-deep .fc-timegrid-slot {
+  height: 40px;
+}
+
+:host ::ng-deep .fc-timegrid-slot-label-cushion,
+:host ::ng-deep .fc-col-header-cell-cushion {
+  font-size: 13px;
+}
+
+:host ::ng-deep .fc-non-business {
+  background: #d0d0d0 !important;
+}
+

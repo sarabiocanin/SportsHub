@@ -1,0 +1,26 @@
+
+
+<div class="login-forma">
+    <h2 class="h2">{{message}}</h2><br>
+    @if(work){
+
+            Promeni Lozinku:
+            <input type="password" [(ngModel)]="pass" name="lozinka"> <br/>
+                <ul class="rules">
+            @for (p of porukeLozinke; track $index) {
+            <li style="color: #001000;">
+                {{ p }}
+            </li>
+            }
+            </ul>
+            <br/>
+
+            <button
+            class="login-button"
+            (click)="promeniLozinku()"
+            [disabled]="!dugmeOmoguceno">
+             Promeni lozinku!
+            </button> <br/>
+        }
+
+</div>

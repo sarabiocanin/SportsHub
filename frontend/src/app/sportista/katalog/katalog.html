@@ -1,0 +1,60 @@
+<header class="header">
+    <div class="left-menu">
+      <a class="meni" (click)="pocetna()">Pocetna</a>
+      <a class="meni" (click)="korpa()">Korpa</a>
+    </div>
+      <div class="right-menu">
+        <span class="meni" (click)="profil()">Zdravo, {{ user.firstname}}</span>
+        <a class="meni" (click)="nazad()">Nazad</a>
+        <a class="meni" (click)="logout()">Izloguj se!</a>
+      </div>
+  </header> 
+
+  <div class="body">    
+    <div class="sekcija">   
+        <h2 class="naslov-sekcije">Katalog</h2>
+        <div class="pretraga-forma">
+            <div class="polje">
+                <label for="sport">Sport:</label>
+                <select id="sport" [(ngModel)]="selectedSport"> 
+                  <option value="">Svi sportovi</option>
+                  @for (s of sportovi; track s) {
+                    <option value="{{ s.naziv }}">{{ s.naziv }}</option>
+                  }
+                </select>
+              </div>
+              <button class="pretraga-button" (click)="pretrazi()">Pretraži</button>
+        </div>
+        <div class="objekti-grid">
+            @for (p of proizvodi; track p._id) {
+                <div class="objekat-card">
+                <h3>{{ p.naziv }}</h3>
+                @if(p.slike.length > 0) {
+                    <div class="gallery-wrapper">
+                      <button class="arrow left" (click)="prev(p.slike, p._id)">&#10094;</button>
+                      <div class="gallery">
+                        <img [src]="getCurrentSlika(p.slike, p._id)" class="img" alt="Slika proizvoda">
+                      </div>
+                      <button class="arrow right" (click)="next(p.slike, p._id)">&#10095;</button>
+                    </div>
+                  }
+                <p> <strong>Cena: </strong> {{ p.cena }}</p> 
+                <p> <strong>Sport: </strong> {{ p.sport }}</p>
+                <p> <strong>Zalihe: </strong> {{ p.zalihe }}</p>
+                @if(p.akcije.length > 0) {
+                    @for (a of p.akcije; track a._id) {
+                        @if(isAkcijaAktivna(a)) {
+                            <p> <strong>Akcija: </strong> {{ a.naziv }}</p>
+                            <p> <strong>Nova cena: </strong> {{ getNovaCena(p) }}</p>
+                            <p>{{a.odDatum|date:'dd.MM.yyyy'}} - {{a.doDatum|date:'dd.MM.yyyy'}}</p>
+                        }
+                    }
+                }
+                <input type="number" placeholder="Kolicina" [min]="1" [max]="p.zalihe" [(ngModel)]="kolicine[p._id]" >
+                <button class="button" (click)="naruciProizvod(p)">Naruci</button>
+                </div>
+            }
+          </div>
+
+    </div>
+  </div>

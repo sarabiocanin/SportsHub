@@ -1,0 +1,45 @@
+<header class="header">
+  <div class="left-menu">
+    <a class="meni" (click)="pocetna()">Pocetna</a>
+  </div>
+  <div class="right-menu">
+    <a class="meni" (click)="nazad()">Nazad</a>
+    <a class="meni" (click)="logout()">Izloguj se!</a>
+  </div>
+</header>
+
+<div class="body">
+    <div class="sekcija">
+        <h2 class="naslov-sekcije">Rezervisano po sportu</h2>
+        @if (isRezervisano) {
+            <canvas baseChart [type]="'bar'" [data]="barChartDataRezervacije"></canvas>
+            <button class="button" (click)="prikaziRezervisano()">Sakrij</button>
+        } @else {
+            <button class="button" (click)="prikaziRezervisano()">Prikazi</button>
+        }
+    </div>
+    <div class="sekcija">
+        <h2 class="naslov-sekcije">Potroseno po sportu</h2>
+        @if (isPotroseno) {
+            <canvas baseChart [type]="'bar'" [data]="barChartDataPorudzbine"></canvas>
+            <button class="button" (click)="prikaziPotrosnju()">Sakrij</button>
+        } @else {
+            <button class="button" (click)="prikaziPotrosnju()">Prikazi</button>
+        }
+    </div>
+    <div class="sekcija">
+        <h2 class="naslov-sekcije">Aktivnosti po mesecu</h2>
+        @if (isAktivnostiRezervacija) {
+            <canvas baseChart [type]="'line'" [data]="lineChartDataAktivnostiRezervacija"></canvas>
+            <button class="button" (click)="prikaziAktivnostiRezervacija()">Sakrij rezervacije</button>
+        } @else {
+            <button class="button" (click)="prikaziAktivnostiRezervacija()">Prikazi rezervacije</button>
+        }
+        @if (isAktivnostiPorudzbina) {
+            <canvas baseChart [type]="'line'" [data]="lineChartDataAktivnostiPorudzbina"></canvas>
+            <button class="button" (click)="prikaziAktivnostiPorudzbina()">Sakrij porudzbine</button>
+        } @else {
+            <button class="button" (click)="prikaziAktivnostiPorudzbina()">Prikazi porudzbine</button>
+        }
+    </div>
+</div>

@@ -1,0 +1,42 @@
+<header class="header">
+    <div class="left-menu">
+      <a class="meni" (click)="pocetna()">Pocetna</a>
+    </div>
+      <div class="right-menu">
+        <span class="meni" (click)="profil()">Zdravo, {{ user.firstname}}</span>
+        <a class="meni" (click)="nazad()">Nazad</a>
+        <a class="meni" (click)="logout()">Izloguj se!</a>
+      </div>
+  </header> 
+
+  <div class="body">    
+    <div class="sekcija">   
+        <h2 class="naslov-sekcije">Korpa</h2>
+        <table>
+                <tr>
+                    <td>Proizvod</td>
+                    <td>Kolicina</td>
+                    <td>Cena</td>
+                    <td>Ukupno</td>
+                    <td>Ukloni</td>
+                </tr>
+                @for (p of porudzbine; track $index) {
+                    <tr>
+                        <td>{{ p.proizvodNaziv }}</td>
+                        <td>{{ p.kolicina }}</td>
+                        <td>{{ p.cena }}</td>
+                        <td>{{ p.ukupnaCena }}</td>
+                        <td><button class="button" (click)="ukloni($index)">Ukloni</button></td>
+                    </tr>
+                }
+                <tfoot>
+                <tr>
+                    <td colspan="4">Ukupno</td>
+                    <td>{{ ukupnaCena() }}</td>
+                </tr>
+                </tfoot>
+        </table>
+        <button class="button" (click)="naruci()">Naruci</button>
+        <p>{{ porudzbinaPoruka }}</p>
+    </div>
+  </div>

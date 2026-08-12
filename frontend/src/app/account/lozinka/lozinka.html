@@ -1,0 +1,14 @@
+
+
+<div class="login-forma">
+    <h2 class="h2">Unesite korisnicko ime ili mejl</h2><br>
+
+  Korisničko ime: 
+  <input type="text" name="username" [(ngModel)]="username"> <br/>
+Mejl:
+  <input type="text" name="username" [(ngModel)]="mail"> <br/>
+
+  <button class="login-button" (click)="zahtev()" >Posalji zahtev za promenu lozinke!</button><br/>
+  <span style="color: #001100;">{{message}}</span>
+
+</div>

@@ -1,0 +1,158 @@
+<header class="header">
+  <div class="left-menu">
+    <a class="meni" (click)="pocetna()">Pocetna</a>
+    <div class="dropdown">
+      <a class="meni">Meni</a>
+      <div class="dropdown-content">
+        <div class="option" (click)="scrollTo('mojiObjekti')">Moji objekti</div>
+        <div class="option" (click)="scrollTo('registracijaObjekta')">Registracija objekta</div>
+        <div class="option" (click)="scrollTo('rezervacije')">Rezervacije</div>
+        <div class="option" (click)="scrollTo('porudzbine')">Porudzbine</div>
+      </div>
+    </div>
+  </div>
+  <div class="right-menu">
+    <span class="login" (click)="profil()">Zdravo, {{ user.firstname }}</span>
+    <a class="login" (click)="nazad()">Nazad</a>
+    <a class="login" (click)="logout()">Izloguj se!</a>
+  </div>
+</header>
+
+<div class="body">
+
+  <div class="sekcija">
+    <h2 class="naslov-sekcije" id="mojiObjekti">Moji objekti</h2>
+  <table>
+    @if (mojiObjekti.length === 0) {
+      <tr>
+        <td colspan="3" class="empty-message">
+          Nema objekata koji odgovaraju zadatim kriterijumima.
+        </td>
+      </tr>
+    } @else {
+      <tr>
+        <td>Naziv</td>
+        <td>Grad</td>
+        <td>Detalji</td>
+      </tr>
+      @for (n of mojiObjekti; track n.maticniBroj) {
+        <tr>
+          <td>{{ n.naziv }}</td>
+          <td>{{ n.adresa }}</td>
+          <td><button (click)="detalji(n)">Detalji</button></td>
+        </tr>
+      }
+    }
+  </table>
+  </div>
+  <div class="sekcija">
+    <h2 class="naslov-sekcije" id="registracijaObjekta">Registracija novog objekta</h2>
+    <div class="register-forma">
+        Naziv objekta:
+    <input type="text" [(ngModel)]="naziv" name="objekat"> <br/>
+    Adresa objekta:
+    <input type="text" [(ngModel)]="adresa" name="adresa"> <br/>
+    Matični broj:
+    <input type="text" [(ngModel)]="maticniBroj">
+
+    <ul>
+      @for (g of greskeMaticni; track $index) {
+        <li style="color:#001000">{{ g }}</li>
+      }
+    </ul>
+
+    PIB:
+    <input type="text" [(ngModel)]="pib">
+
+    <ul>
+      @for (g of greskePIB; track $index) {
+        <li style="color:#001000">{{ g }}</li>
+      }
+    </ul>
+    
+    <button (click)="proveriObjekat()">Registruj</button> <br>
+    <span style="color: #001000">{{ registracijaPoruka }}</span>
+    </div>
+    <input type="file" accept=".json" (change)="onFileSelected($event)"> {{uploadPoruka}}<br>
+    <button (click)="uploadJson()">Upload JSON</button>
+  </div>
+  <div class="sekcija">
+    <h2 class="naslov-sekcije" id="rezervacije">Rezervacije</h2>
+    <table>
+      <tr>
+        <td>Objekat</td>
+        <td>Teren</td>
+        <td>Datum</td>
+        <td>Termin</td>
+        <td>Rezervisao</td>
+        <td>Trener</td>
+        <td colspan="2">Status</td>
+      </tr>
+      @for(r of mojeRezervacije; track $index){
+        <tr>
+          <td>{{r.objekatNaziv}}</td>
+          <td>{{r.terenIme}}</td>
+          <td>{{r.rezervacija.datum | date:'dd.MM.yyyy'}}</td>
+          <td>{{r.rezervacija.odVreme}} - {{r.rezervacija.doVreme}}</td>
+          <td>{{r.rezervacija.rezervisao}}</td>
+          @if(r.rezervacija.individualni){
+            <td>Trener: {{r.rezervacija.trener}}</td>
+          } @else {
+            <td>Grupni trening</td>
+          }
+          @if(isDosao(r)){
+            <td><button (click)="otkaziRezervaciju(r.rezervacija, 'potvrdjena')">Potvrdi</button></td>
+            <td><button (click)="otkaziRezervaciju(r.rezervacija, 'odjavljen')">Odjavi</button></td>
+          } @else {
+            <td colspan="2">{{r.rezervacija.status}}</td>
+          }
+          
+        </tr>
+      }
+    </table>
+    <br>
+    Prikazi kalendar za rezervacije:
+    <select [(ngModel)]="prikaziKalendar" name="prikaziKalendar">
+      @for (t of mojiTereni; track t.teren._id) {
+        <option [value]="t.teren._id">
+          {{ t.objekatNaziv }} - {{ t.teren.ime }}
+        </option>
+      }
+    </select>
+    <button (click)="prikaziKalendarRezervacije()">Prikazi kalendar</button>
+    @if (openCalendar) {
+      <full-calendar [options]="calendarOptions"></full-calendar>
+    }
+    </div>
+  <div class="sekcija"> 
+    <h2 class="naslov-sekcije" id="porudzbine">Porudzbine</h2>
+    <table>
+      <tr>
+        <td>Datum</td>
+        <td>Kupac</td>
+        <td>Proizvod</td>
+        <td>Kolicina</td>
+        <td>Cena</td>
+        <td>Ukupna cena</td>
+        <td colspan="2">Status</td>
+      </tr>
+      @for(p of mojePorudzbine; track p._id){
+        <tr>
+          <td>{{p.datum | date:'dd.MM.yyyy'}}</td>
+          <td>{{p.kupac}}</td>
+          <td>{{p.proizvodNaziv}}</td>
+          <td>{{p.kolicina}}</td>
+          <td>{{p.cena}}</td>
+          <td>{{p.ukupnaCena}}</td>
+          <td>{{p.status}}</td>
+          <td>
+            @if(p.status === 'naruceno'){
+              <button (click)="otkazi(p._id, p.proizvodId, p.kolicina)">Otkazi</button>
+              <button (click)="prihvati(p._id)">Prihvati</button>
+            }
+          </td>
+        </tr>
+      }
+    </table>
+  </div>
+</div>

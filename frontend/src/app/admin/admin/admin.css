@@ -1,0 +1,38 @@
+
+.body {
+  margin-top: 5%;
+  padding: 1%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* LOGIN */
+.body input[type="password"] {
+  padding: 8px;
+  margin: 10px 0;
+  border: 1px solid #005000;
+  border-radius: 5px;
+}
+
+.admin-button {
+  background-color: #005000;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  width: 30%;
+  margin-top: 0%;
+  margin-bottom: 0%;
+}
+.admin-button:hover {
+  background-color: #007000;
+}
+
+.admin-input{
+  width: 30%;
+  margin-top: 0%;
+  margin-bottom: 0%;
+}

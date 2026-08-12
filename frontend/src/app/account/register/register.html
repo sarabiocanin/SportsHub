@@ -1,0 +1,117 @@
+ <header class="header">
+  <div class="left-menu">
+    <a class="meni" (click)="homepage()">Pocetna</a>
+  </div>
+    <div class="right-menu" >
+        <a class="meni" (click)="login()">Uloguj se!</a>
+        <a class="meni" (click)="nazad()">Nazad</a>
+    </div>
+</header>
+
+
+<div class="body">
+<div class="register-forma">
+  <h3>Registracija</h3>
+
+  Korisničko ime:
+  <input type="text" [(ngModel)]="username" name="username"> <br/>
+
+  Ime:
+  <input type="text" [(ngModel)]="firstname" name="firstname"> <br/>
+
+  Prezime:
+  <input type="text" [(ngModel)]="lastname" name="lastname"> <br/>
+
+
+Lozinka:
+<input type="password" [(ngModel)]="password" name="lozinka"> <br/>
+<ul class="rules">
+  @for (p of porukeLozinke; track $index) {
+    <li style="color: #001000;">
+      {{ p }}
+    </li>
+  }
+</ul>
+
+Potvrdi lozinku:
+<input type="password" [(ngModel)]="potvrda" name="potvrda"> <br/>
+@if(!lozinkeSePoklapaju && potvrda){ 
+    <span style="color: #001000">Lozinke se ne poklapaju!</span>
+}
+<br/>
+
+  Mejl:
+  <input type="email" [(ngModel)]="mail" name="mejl"> <br/>
+
+  Kontakt:
+  <input type="text" [(ngModel)]="phone" name="phone"> <br/>
+
+  Tip:
+  <select [(ngModel)]="type" name="type">
+    <option value="sportista">Sportista</option>
+    <option value="zaposleni">Zaposleni</option>
+  </select> <br/>
+
+  @if (type=="zaposleni") {
+    Naziv objekta:
+    <input type="text" [(ngModel)]="naziv" name="objekat"> <br/>
+    Adresa objekta:
+    <input type="text" [(ngModel)]="adresa" name="adresa"> <br/>
+    Matični broj:
+    <input type="text" [(ngModel)]="maticniBroj">
+
+    <ul>
+      @for (g of greskeMaticni; track $index) {
+        <li style="color:#001000">{{ g }}</li>
+      }
+    </ul>
+
+    PIB:
+    <input type="text" [(ngModel)]="pib">
+
+    <ul>
+      @for (g of greskePIB; track $index) {
+        <li style="color:#001000">{{ g }}</li>
+      }
+    </ul>
+    <span style="color: #001000">{{ porukObjekat }}</span><br>
+    Trener: <input type="checkbox" [(ngModel)]="trener">
+  }
+
+  Slika:
+<input
+  type="file"
+  (change)="onFileSelect($event)"
+  accept=".png,.jpg,.jpeg">
+<button class="upload-form" (click)="generateAvatar()">Generisi avatara</button>
+
+<div class="dropdown">
+  <button class="dropdown-btn">
+    Izaberi sportove ({{ sports.length }}/5)
+  </button>
+
+  <div class="dropdown-content">
+    @for (s of sportovi; track s) {
+      <div
+        class="option"
+        (click)="toggleSport(s)"
+        [class.selected]="sports.includes(s)"
+      >
+        {{ s }}
+      </div>
+    }
+  </div>
+  <span style="color: #001000;">{{sportMess}}</span> <br/>
+</div>
+
+<button
+  class="register-button"
+  (click)="register()"
+  [disabled]="!dugmeOmoguceno">
+  Registruj se!
+</button> <br/>
+<span style="color: #001100;">{{message}}</span>
+</div>
+
+
+</div>

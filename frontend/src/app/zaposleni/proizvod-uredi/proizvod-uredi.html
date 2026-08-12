@@ -1,0 +1,105 @@
+<header class="header">
+    <div class="left-menu">
+      <a class="meni" (click)="pocetna()">Pocetna</a>
+      <div class="dropdown">
+        <a class="meni">Meni</a>
+      <div class="dropdown-content">
+        <div class="option" (click)="scrollTo('urediProizvod')">Uredi proizvod</div>
+        <div class="option" (click)="scrollTo('galerija')">Galerija</div>
+        <div class="option" (click)="scrollTo('akcijeProizvod')">Akcije proizvoda</div>
+      </div>
+    </div>
+    </div>
+  
+    <div class="right-menu">
+      <a class="meni" (click)="nazad()">Nazad!</a>
+      <a class="meni" (click)="logout()">Izloguj se!</a>
+    </div>
+  </header> 
+
+  <div class="body">  
+    <div class="register-forma" id="urediProizvod">
+      <h3>Uredi proizvod</h3>
+      Naziv proizvoda: <input type="text" [(ngModel)]="proizvod.naziv" name="proizvodNaziv" >
+      Sport: <select [(ngModel)]="proizvod.sport">
+        @for(s of dostupniSportovi; track $index){
+          <option [ngValue]="s">{{ s }}</option>
+        }
+      </select>
+      Cena: <input type="number" [(ngModel)]="proizvod.cena" name="cena" >
+      Zalihe: <input type="number" [(ngModel)]="proizvod.zalihe" name="zalihe" >
+      <button (click)="urediProizvod()">Uredi proizvod</button>
+      {{urediProizvodPoruka}}
+    <br>
+
+    Galerija: <br>
+<div class="gallery-wrapper" id="galerija">
+  @if(proizvod.slike.length>0){
+  <button class="arrow left" (click)="prev()">&#10094;</button>
+  <div class="gallery">  
+    @for (slika of currentSlike; track $index) {
+      <div class="slika-container">
+        <img [src]="slika" class="img">
+
+        <button
+          class="obrisi-btn"
+          (click)="obrisiSlikuProizvod(slika)">
+          ✕
+        </button>
+      </div>
+    }
+  </div>
+  <button class="arrow right" (click)="next()">&#10095;</button>
+}
+</div>
+Dodaj sliku:
+<input
+  type="file"
+  (change)="onFileSelect($event)"
+  accept=".png,.jpg,.jpeg">
+  <button (click)="dodajSlikuProizvod()">Dodaj sliku!</button>{{slikaPoruka}}<br>
+
+  <div id="akcijeProizvod">
+  Akcije proizvoda:
+  <table>
+    <tr>
+      <td>Naziv akcije</td>
+      <td>Od</td>
+      <td>Do</td>
+      <td>Popust</td>
+      <td>Nova cena</td>
+      <td>Status</td>
+      <td>Aktiviraj/Deaktiviraj</td>
+    </tr>
+    @for(akcija of proizvod.akcije; track $index) {
+      <tr>
+        <td>{{akcija.naziv}}</td>
+        <td>{{akcija.odDatum | date:'dd.MM.yyyy.'}}</td>
+        <td>{{akcija.doDatum | date:'dd.MM.yyyy.'}}</td>
+        @if(akcija.procenat > 0) {
+          <td>{{akcija.procenat}}%</td>
+        } @else {
+          <td>{{akcija.fiksni}} RSD</td>
+        }
+        @if(akcija.procenat > 0) {
+          <td>{{proizvod.cena - akcija.procenat*proizvod.cena/100}} RSD</td>
+        } @else {
+          <td>{{proizvod.cena - akcija.fiksni}} RSD</td>
+        }
+        <td>{{akcija.status == true ? 'Aktivna' : 'Neaktivna'}}</td>
+        <td><button (click)="aktivirajDeaktivirajAkciju(akcija)">{{akcija.status == true ? 'Deaktiviraj' : 'Aktiviraj'}}</button></td>
+      </tr>
+    }
+  </table>
+  <br>
+  Nova akcija:<br>
+  Naziv akcije:<input type="text" [(ngModel)]="akcijaNaziv" name="nazivAkcije" >
+  Od: <input type="date" [(ngModel)]="od" name="odDatumAkcije" >
+  Do: <input type="date" [(ngModel)]="do" name="doDatumAkcije" >
+  Procenat popusta: <input type="number" [(ngModel)]="procenat" name="procenatAkcije" >
+  Fiksni popust: <input type="number" [(ngModel)]="fiksni" name="fiksniAkcije" >
+  <button (click)="akcija()">Nova akcija</button><br>
+  {{akcijaPoruka}}<br>
+</div>
+</div>
+</div>

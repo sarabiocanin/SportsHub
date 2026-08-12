@@ -1,0 +1,239 @@
+<header class="header">
+  <div class="left-menu">
+    <a class="meni" (click)="pocetna()">Pocetna</a>
+    <div class="dropdown">
+      <a class="meni">Meni</a>
+  
+  <div class="dropdown-content">
+    <div class="option" (click)="scrollTo('galerija')">Galerija</div>
+    <div class="option" (click)="scrollTo('tereni')">Tereni</div>
+    <div class="option" (click)="scrollTo('komentari')">Komentari</div>
+  </div>
+    </div>
+  </div>
+    <div class="right-menu" >
+        @if(user==null){
+            <a class="meni" (click)="login()">Uloguj se!</a>
+            <a class="meni" (click)="register()">Registruj se!</a>
+        }@else {
+            <a class="meni" (click)="logout()">Izloguj se!</a>
+        }
+        <a class="meni" (click)="nazad()">Nazad</a>
+    </div>
+</header>
+
+<div class="body">
+<div class="register-forma">
+  <h3>Objekat</h3>  
+
+   <h4>Naziv: {{objekat.naziv}}</h4> <br />
+    <h4>Adresa: {{objekat.adresa}}</h4><br />
+    <h5>
+      Utisci:
+      <span (click)="dodajLike()" style="cursor: pointer;">
+        👍 {{ objekat.like }}
+      </span>
+    
+      &nbsp;&nbsp;
+    
+      <span (click)="dodajDislike()" style="cursor: pointer;">
+        👎 {{ objekat.dislike }}
+      </span>
+    </h5>
+    
+    <h5>Cena po satu: {{objekat.cena}}</h5><br>
+  Radno vreme: <br>
+  <div class="radno-vreme-wrapper">
+  
+  <!-- Radni dani -->
+  <div class="radno-kartica">
+    <h4>Radni dani:</h4>
+
+    <div>Pon: {{ objekat.workingHours?.pon?.open }} - {{ objekat.workingHours?.pon?.close }}</div>
+    <div>Uto: {{ objekat.workingHours?.uto?.open }} - {{ objekat.workingHours?.uto?.close }}</div>
+    <div>Sre: {{ objekat.workingHours?.sre?.open }} - {{ objekat.workingHours?.sre?.close }}</div>
+    <div>Čet: {{ objekat.workingHours?.cet?.open }} - {{ objekat.workingHours?.cet?.close }}</div>
+    <div>Pet: {{ objekat.workingHours?.pet?.open }} - {{ objekat.workingHours?.pet?.close }}</div>
+  </div>
+
+  <!-- Vikend -->
+  <div class="radno-kartica">
+    <h4>Vikend:</h4>
+
+    <div>Sub: {{ objekat.workingHours?.sub?.open }} - {{ objekat.workingHours?.sub?.close }}</div>
+    <div>Ned: {{ objekat.workingHours?.ned?.open }} - {{ objekat.workingHours?.ned?.close }}</div>
+  </div>
+  <br>
+</div>
+<br>
+
+  <h5>Treneri: <br></h5>
+  @for(trener of treneri; track trener.username){
+    <div>{{ trener.firstname }} {{ trener.lastname }} - {{ trener.sports }}</div>
+  }
+  
+
+  
+  <div class="sekcija">
+  <div id="galerija">
+    <h2 class="naslov-sekcije">Galerija</h2>
+    <br>
+    <div class="gallery-wrapper">
+      @if(objekat.slike.length>0)
+        {<button class="arrow left" (click)="prev()">&#10094;</button>
+        <div class="gallery">  
+        @for (slika of currentSlike; track $index) {
+          <img [src]="slika" class="img">
+        }
+      </div>
+      <button class="arrow right" (click)="next()">&#10095;</button>}
+    </div> 
+  </div>
+  </div>
+
+  <div class="sekcija" id="tereni">
+    <h2 class="naslov-sekcije">Tereni</h2>
+    @if (objekat.tereni.length > 0) {
+      <div class="teren-wrapper">
+        <button class="arrow left" (click)="prevTeren()">&#10094;</button>
+        <div class="objekat-card teren-card">
+          <h3>{{ trenutniTeren.ime }}</h3>
+          <strong>Sport:</strong> {{ trenutniTeren.sport }}
+          <strong>Tip:</strong> {{ trenutniTeren.tip }}
+          <strong>Kapacitet:</strong> {{ trenutniTeren.kapacitet }}<br>
+          <strong>Opis:</strong> {{ trenutniTeren.opis }}
+          <full-calendar [options]="calendarOptions"></full-calendar>
+        </div>
+        <button class="arrow right" (click)="nextTeren()">&#10095;</button>
+
+        @if(showReservationModal){
+          <div class="reservation-modal">
+        
+            <h3>Rezervacija</h3>
+        
+            <p><strong>Datum:</strong> {{ datum | date:'dd.MM.yyyy' }}</p>
+            <p><strong>Od vremena:</strong> {{ odVreme }}</p>
+            <p><strong>Do vremena:</strong> {{ doVreme }}</p>
+            <p><strong>Teren:</strong> {{ trenutniTeren.ime }}</p>
+        
+            <label>
+              Potreban broj učesnika:
+              <input
+                type="number"
+                [(ngModel)]="mesta"
+                name="mesta">
+            </label>
+        
+            <br><br>
+        
+            <label>
+              Da li želite da objavite oglas za ovu rezervaciju?
+              <input
+                type="checkbox"
+                [(ngModel)]="isOglas"
+                name="isOglas"
+                checked>
+            </label>
+        
+            <br>
+            {{ oglasPoruka }}
+        
+            <br><br>
+        
+            <label>
+              Individualni trening:
+              <input
+                type="checkbox"
+                [(ngModel)]="individualni"
+                name="individualni"
+                (onChange)="promeniIndividualni()">
+            </label>
+        
+            @if(individualni){
+              <br><br>
+        
+              <label>
+                Trener:
+                <select
+                  [(ngModel)]="trener"
+                  name="trener">
+        
+                  @for(trener of treneri; track trener.username){
+                    <option [value]="trener.username">
+                      {{ trener.firstname }} {{ trener.lastname }}
+                    </option>
+                  }
+        
+                </select>
+              </label>
+            }
+        
+            <br><br>
+        
+            <button class="register-button-pola" (click)="rezervisi()">
+              Rezerviši
+            </button>
+        
+            {{ rezervacijaPoruka }}
+        
+            <button
+              class="register-button-pola"
+              (click)="showReservationModal = false">
+              Otkaži
+            </button>
+        
+          </div>
+        }
+
+      </div>
+    } @else {
+      <p>Objekat nema dostupne terene.</p>
+    }
+<br>
+    Rezervisi pomocu forma:<br>
+    Teren: <select [(ngModel)]="terenId" name="terenId" (change)="promeniSport()">
+      @for(teren of objekat.tereni; track teren){
+        <option value="{{teren._id}}">{{teren.ime}}</option>
+      }
+    </select>
+    Sport: <input type="text" [(ngModel)]="sport" name="sport" disabled><br>
+    Datum: <input type="date" [(ngModel)]="datum" name="datum">
+    Od vremena: <input type="time" [(ngModel)]="odVreme" name="odVreme">
+    Do vremena: <input type="time" [(ngModel)]="doVreme" name="doVreme">
+    Potreban broj ucesnika: <input type="number" [(ngModel)]="mesta" name="mesta">
+    Da li zelite da objavite oglas za ovu rezervaciju? <input type="checkbox" [(ngModel)]="isOglas" name="isOglas">
+    {{oglasPoruka}}<br>
+    Individualni trening: <input type="checkbox" [(ngModel)]="individualni" name="individualni" (onChange)="promeniIndividualni()">
+    @if(individualni){
+      Trener: <select [(ngModel)]="trener" name="trener">
+        @for(trener of treneri; track trener){
+          <option value="{{trener.username}}">{{trener.firstname}} {{trener.lastname}}</option>
+        }
+      </select>
+    }
+    <br>
+    <button (click)="rezervisi()">Rezervisi</button> {{rezervacijaPoruka}}
+  </div>
+
+  <div class="sekcija" id="komentari">
+    <h2 class="naslov-sekcije">Komentari</h2>
+    <textarea [(ngModel)]="tekstKomentara" name="tekstKomentara"></textarea>
+    <br>
+    <button (click)="komentarisi()">Komentariši</button>
+    {{komentarPoruka}}
+  
+    @for(komentar of objekat.komentari.slice(0,5); track $index) {
+
+          @if(komentar.korisnik == user.username) {
+            <span style="color: #008000;">
+              <strong>Korisnik:</strong> {{komentar.korisnik}}<br>
+              <p>{{komentar.tekst}}</p>
+            </span>
+          } 
+          @else {
+            <strong>Korisnik:</strong> {{komentar.korisnik}}<br>
+            <p>{{komentar.tekst}}</p>
+          }
+    }
+  </div>
+</div>

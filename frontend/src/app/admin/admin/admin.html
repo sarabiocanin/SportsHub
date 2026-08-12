@@ -1,0 +1,185 @@
+<header class="header">
+    @if(admin !=null) {
+<div class="left-menu">
+  <div class="dropdown">
+    <a class="meni">Meni</a>
+
+<div class="dropdown-content">
+  <div class="option" (click)="scrollTo('noviZahtevi')">Novi zahtevi</div>
+  <div class="option" (click)="scrollTo('noviObjekti')">Novi objekti</div>
+  <div class="option" (click)="scrollTo('sportisti')">Sportisti</div>
+  <div class="option" (click)="scrollTo('zaposleni')">Zaposleni</div>
+  <div class="option" (click)="scrollTo('treneri')">Treneri</div>
+  <div class="option" (click)="scrollTo('objekti')">Objekti</div>
+  <div class="option" (click)="scrollTo('sportovi')">Sportovi</div>
+</div>
+  </div>
+</div>
+    <div class="right-menu">
+      <a class="meni" (click)="logout()">Izloguj se!</a>
+    </div>
+    }
+    @else {
+    <div class="left-menu">
+        <a class="meni" (click)="pocetna()">Pocetna</a>
+    </div>
+    }
+</header>
+
+<div class="body">
+        @if(admin == null)
+        {   Lozinka: <input class="admin-input" type="password" name="password" [(ngModel)]="password"><br>
+            <button class="admin-button"(click)="login()">Login</button><br>
+            {{message}}
+        }
+        @if(admin){
+            <div class="sekcija">
+                <h2 class="naslov-sekcije" id="noviZahtevi">Novi zahtevi</h2>
+                <table>
+                    <tr>
+                        <td>Ime</td>
+                        <td>Prezime</td>
+                        <td>Status</td>
+                        <td>Uredi</td>
+                    </tr>
+                    @if(noviZahtevi.length == 0){
+                        <tr>
+                            <td colspan="4">Nema novih zahteva</td>
+                        </tr>
+                    }  
+                    @for(n of noviZahtevi; track n.username){
+                        <tr>
+                            <td>{{n.firstname}}</td>
+                            <td>{{n.lastname}}</td>
+                            <td>{{n.status}}</td>
+                            <td> <button (click)="prikazi(n)">Prikazi</button></td>
+                        </tr>
+                    }
+                </table>
+            </div>
+            <div class="sekcija">
+                <h2 class="naslov-sekcije" id="noviObjekti">Novi objekti</h2>
+                <table>
+                    <tr>
+                        <td>Naziv</td>
+                        <td>Adresa</td>
+                        <td>Status</td>
+                        <td>Uredi</td>
+                    </tr>  
+                    @if(objekti.length == 0){
+                        <tr>
+                            <td colspan="4">Nema novih zahteva</td>
+                        </tr>
+                    } 
+                    @for(n of objekti; track n.maticniBroj){
+                        @if (n.status=="nov zahtev") {
+                        <tr>
+                            <td>{{n.naziv}}</td>
+                            <td>{{n.adresa}}</td>
+                            <td>{{n.status}}</td>
+                            <td> <button (click)="prikaziObjekat(n)">Prikazi</button></td>
+                        </tr>
+                        }
+                    }
+                </table>
+            </div>
+            <div class="sekcija">
+                <h2 class="naslov-sekcije" id="sportisti">Sportisti</h2>
+                <table>
+                    <tr>
+                        <td>Ime</td>
+                        <td>Prezime</td>
+                        <td>Status</td>
+                        <td>Uredi</td>
+                    </tr>
+                    @for(s of sportisti; track s.username){
+                        <tr>
+                            <td>{{s.firstname}}</td>
+                            <td>{{s.lastname}}</td>
+                            <td>{{s.status}}</td>
+                            <td> <button (click)="prikazi(s)">Prikazi</button></td>
+                        </tr>
+                    }
+                </table>
+            </div>
+            <div class="sekcija">
+                <h2 class="naslov-sekcije" id="zaposleni">Zaposleni</h2>
+                <table>
+                    <tr>
+                        <td>Ime</td>
+                        <td>Prezime</td>
+                        <td>Status</td>
+                        <td>Uredi</td>
+                    </tr>
+                    @for(z of zaposleni; track z.username){
+                        <tr>
+                            <td>{{z.firstname}}</td>
+                            <td>{{z.lastname}}</td>
+                            <td>{{z.status}}</td>
+                            <td> <button (click)="prikazi(z)">Prikazi</button></td>
+                        </tr>
+                    }
+                </table>
+            </div>
+            <div class="sekcija">
+                <h2 class="naslov-sekcije" id="treneri">Treneri</h2>
+                <table>
+                    <tr>
+                        <td>Ime</td>
+                        <td>Prezime</td>
+                        <td>Status</td>
+                        <td>Uredi</td>
+                    </tr>
+                    @for(s of treneri; track s.username){
+                        <tr>
+                            <td>{{s.firstname}}</td>
+                            <td>{{s.lastname}}</td>
+                            <td>{{s.status}}</td>
+                            <td> <button (click)="prikazi(s)">Prikazi</button></td>
+                        </tr>
+                    }
+                </table>
+            </div>
+            <div class="sekcija">
+                <h2 class="naslov-sekcije" id="objekti">Objekti</h2>
+                <table>
+                    <tr>
+                        <td>Naziv</td>
+                        <td>Adresa</td>
+                        <td>Status</td>
+                        <td>Uredi</td>
+                    </tr>  
+                    @for(n of objekti; track n.maticniBroj){
+                        <tr>
+                            <td>{{n.naziv}}</td>
+                            <td>{{n.adresa}}</td>
+                            <td>{{n.status}}</td>
+                            <td> <button (click)="prikaziObjekat(n)">Prikazi</button></td>
+                        </tr>
+                    }
+                </table>
+            </div>
+             <div class="sekcija">
+                <h2 class="naslov-sekcije" id="sportovi">Sportovi</h2>
+                <table>
+                    <tr>
+                        <td>Naziv</td>
+                        <td>Uredi</td>
+                    </tr>  
+                    @for(n of sportovi; track n.naziv){
+                        <tr>
+                            <td>{{n.naziv}}</td>
+                            <td> <button (click)="ukloniSport(n.naziv)">Ukloni</button></td>
+                        </tr>
+                    }
+                    <tr>
+                            <td><input type="text" name="sport" [(ngModel)]="sportNaziv" placeholder="Unesite naziv sporta"></td>
+                            <td> <button (click)="dodajSport()">Dodaj</button></td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" class="greska">{{sportGreska}}</td>
+                        </tr>
+                </table>
+            </div>
+        }
+</div>

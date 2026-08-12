@@ -1,0 +1,21 @@
+.slika-container {
+    position: relative;
+    display: inline-block;
+  }
+  
+  .obrisi-btn {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+  
+    opacity: 0;
+    transition: opacity 0.2s;
+  
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  
+  .slika-container:hover .obrisi-btn {
+    opacity: 1;
+  }
