@@ -1,0 +1,200 @@
+[{
+  "_id": {
+    "$oid": "6a64c41194b2b29985ec0e82"
+  },
+  "objekatId": "6a64bb8394b2b29985ec0a36",
+  "terenId": "6a64c29294b2b29985ec0d3b",
+  "rezervisao": "k1",
+  "trener": "k4",
+  "mesta": 0,
+  "ucesnici": [],
+  "datum": {
+    "$date": "2026-07-26T22:00:00.000Z"
+  },
+  "odVreme": "06:00",
+  "doVreme": "08:00",
+  "individualni": true,
+  "status": "odjavljen",
+  "sport": "plivanje",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a64c47f94b2b29985ec0ebc"
+  },
+  "objekatId": "6a64bb8394b2b29985ec0a36",
+  "terenId": "6a64c29294b2b29985ec0d3b",
+  "rezervisao": "k1",
+  "trener": "k4",
+  "mesta": 0,
+  "ucesnici": [],
+  "datum": {
+    "$date": "2026-07-26T22:00:00.000Z"
+  },
+  "odVreme": "08:00",
+  "doVreme": "10:00",
+  "individualni": true,
+  "status": "otkazana",
+  "sport": "plivanje",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a64c4ad94b2b29985ec0ec0"
+  },
+  "objekatId": "6a64bb8394b2b29985ec0a36",
+  "terenId": "6a64c29294b2b29985ec0d3b",
+  "rezervisao": "k1",
+  "trener": "",
+  "mesta": null,
+  "ucesnici": [],
+  "datum": {
+    "$date": "2026-07-28T22:00:00.000Z"
+  },
+  "odVreme": "10:00",
+  "doVreme": "12:00",
+  "individualni": true,
+  "status": "potvrdjena",
+  "sport": "plivanje",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a64c4dc94b2b29985ec0ec5"
+  },
+  "objekatId": "6a64bb8394b2b29985ec0a36",
+  "terenId": "6a64c2ac94b2b29985ec0d3f",
+  "rezervisao": "k1",
+  "trener": "",
+  "mesta": 20,
+  "ucesnici": [],
+  "datum": {
+    "$date": "2026-07-27T22:00:00.000Z"
+  },
+  "odVreme": "07:00",
+  "doVreme": "09:00",
+  "individualni": false,
+  "status": "potvrdjena",
+  "sport": "vaterpolo",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a64c4f394b2b29985ec0ecb"
+  },
+  "objekatId": "6a64bb8394b2b29985ec0a36",
+  "terenId": "6a64c2ac94b2b29985ec0d3f",
+  "rezervisao": "k1",
+  "trener": "",
+  "mesta": 12,
+  "ucesnici": [],
+  "datum": {
+    "$date": "2026-07-28T09:00:00.000Z"
+  },
+  "odVreme": "11:00",
+  "doVreme": "12:00",
+  "individualni": false,
+  "status": "odjavljen",
+  "sport": "vaterpolo",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a64c76794b2b29985ec0f37"
+  },
+  "objekatId": "6a64bb8394b2b29985ec0a36",
+  "terenId": "6a64c2ac94b2b29985ec0d3f",
+  "rezervisao": "k1",
+  "trener": "",
+  "mesta": 12,
+  "ucesnici": [],
+  "datum": {
+    "$date": "2026-07-29T10:00:00.000Z"
+  },
+  "odVreme": "10:00",
+  "doVreme": "12:00",
+  "individualni": false,
+  "status": "zakazana",
+  "sport": "vaterpolo",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a64c7f394b2b29985ec10e6"
+  },
+  "objekatId": "6a64bc3794b2b29985ec0a51",
+  "terenId": "6a64bdd694b2b29985ec0ae5",
+  "rezervisao": "k3",
+  "trener": "k7",
+  "mesta": null,
+  "ucesnici": [],
+  "datum": {
+    "$date": "2026-07-27T10:00:00.000Z"
+  },
+  "odVreme": "09:00",
+  "doVreme": "10:00",
+  "individualni": true,
+  "status": "zakazana",
+  "sport": "balet",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a64c7fb94b2b29985ec10ea"
+  },
+  "objekatId": "6a64bc3794b2b29985ec0a51",
+  "terenId": "6a64bdd694b2b29985ec0ae5",
+  "rezervisao": "k3",
+  "trener": "k7",
+  "mesta": null,
+  "ucesnici": [],
+  "datum": {
+    "$date": "2026-07-28T10:00:00.000Z"
+  },
+  "odVreme": "09:00",
+  "doVreme": "10:00",
+  "individualni": true,
+  "status": "zakazana",
+  "sport": "balet",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a64c82094b2b29985ec1125"
+  },
+  "objekatId": "6a64bbf794b2b29985ec0a48",
+  "terenId": "6a64c02894b2b29985ec0bb8",
+  "rezervisao": "k3",
+  "trener": "",
+  "mesta": 1,
+  "ucesnici": [],
+  "datum": {
+    "$date": "2026-07-27T10:00:00.000Z"
+  },
+  "odVreme": "08:00",
+  "doVreme": "10:00",
+  "individualni": false,
+  "status": "zakazana",
+  "sport": "tenis",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a64c82794b2b29985ec112b"
+  },
+  "objekatId": "6a64bbf794b2b29985ec0a48",
+  "terenId": "6a64c02894b2b29985ec0bb8",
+  "rezervisao": "k3",
+  "trener": "",
+  "mesta": 3,
+  "ucesnici": [],
+  "datum": {
+    "$date": "2026-07-28T10:00:00.000Z"
+  },
+  "odVreme": "08:00",
+  "doVreme": "10:00",
+  "individualni": false,
+  "status": "zakazana",
+  "sport": "tenis",
+  "__v": 0
+}]

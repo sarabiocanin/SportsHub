@@ -1,0 +1,56 @@
+[{
+  "_id": {
+    "$oid": "6a64ba5294b2b29985ec0a0c"
+  },
+  "naziv": "fudbal",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a64ba5794b2b29985ec0a0f"
+  },
+  "naziv": "odbojka",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a64ba5e94b2b29985ec0a12"
+  },
+  "naziv": "kosarka",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a64ba6494b2b29985ec0a15"
+  },
+  "naziv": "plivanje",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a64ba6d94b2b29985ec0a18"
+  },
+  "naziv": "balet",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a64ba7194b2b29985ec0a1b"
+  },
+  "naziv": "tenis",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a64ba7994b2b29985ec0a1e"
+  },
+  "naziv": "vaterpolo",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a64ba8094b2b29985ec0a21"
+  },
+  "naziv": "rukomet",
+  "__v": 0
+}]

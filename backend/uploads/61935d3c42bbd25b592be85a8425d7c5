@@ -1,0 +1,77 @@
+[
+  {
+    "naziv": "Sportski centar Beograd",
+    "adresa": "Bulevar Oslobođenja 10, Beograd",
+    "maticniBroj": "12345678",
+    "pib": "123456789",
+    "like": 0,
+    "dislike": 0,
+    "zaposleni": ["k7", "k15"],
+    "cena": 1200,
+    "kazneni": 2,
+
+    "workingHours": {
+      "pon": { "open": "08:00", "close": "22:00" },
+      "uto": { "open": "08:00", "close": "22:00" },
+      "sre": { "open": "08:00", "close": "22:00" },
+      "cet": { "open": "08:00", "close": "22:00" },
+      "pet": { "open": "08:00", "close": "22:00" },
+      "sub": { "open": "10:00", "close": "20:00" },
+      "ned": { "open": "10:00", "close": "18:00" }
+    },
+
+    "tereni": [
+      {
+        "ime": "Košarka teren 1",
+        "sport": "kosarka",
+        "tip": "otvoren",
+        "kapacitet": 10,
+        "opis": "Profesionalni košarkaški teren"
+      },
+      {
+        "ime": "Fudbal teren A",
+        "sport": "fudbal",
+        "tip": "zatvoren",
+        "kapacitet": 22,
+        "opis": "Zatvoreni fudbalski teren sa veštačkom travom"
+      }
+    ],
+
+    "komentari": []
+  },
+
+  {
+    "naziv": "Fitness Arena Novi Sad",
+    "adresa": "Bulevar Cara Lazara 55, Novi Sad",
+    "maticniBroj": "87654321",
+    "pib": "987654321",
+    "like": 5,
+    "dislike": 1,
+    "zaposleni": ["k15"],
+
+    "cena": 900,
+    "kazneni": 1,
+
+    "workingHours": {
+      "pon": { "open": "06:00", "close": "23:00" },
+      "uto": { "open": "06:00", "close": "23:00" },
+      "sre": { "open": "06:00", "close": "23:00" },
+      "cet": { "open": "06:00", "close": "23:00" },
+      "pet": { "open": "06:00", "close": "23:00" },
+      "sub": { "open": "08:00", "close": "22:00" },
+      "ned": { "open": "08:00", "close": "20:00" }
+    },
+
+    "tereni": [
+      {
+        "ime": "Teretana zona 1",
+        "sport": "fitness",
+        "tip": "zatvoren",
+        "kapacitet": 30,
+        "opis": "Teretana sa spravama za snagu i kardio"
+      }
+    ],
+
+    "komentari": []
+  }
+]

@@ -1,0 +1,85 @@
+[{
+  "_id": {
+    "$oid": "6a64c7aa94b2b29985ec1088"
+  },
+  "kupac": "k1",
+  "proizvodId": "6a64c2ee94b2b29985ec0d5e",
+  "proizvodNaziv": "Kupaci kostim2",
+  "kolicina": 1,
+  "cena": 5600,
+  "ukupnaCena": 5600,
+  "datum": {
+    "$date": "2026-07-25T14:26:50.290Z"
+  },
+  "status": "preuzeto",
+  "sport": "plivanje",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a64c7aa94b2b29985ec1089"
+  },
+  "kupac": "k1",
+  "proizvodId": "6a64c2cd94b2b29985ec0d58",
+  "proizvodNaziv": "Kupaci kostim1",
+  "kolicina": 1,
+  "cena": 5500,
+  "ukupnaCena": 5500,
+  "datum": {
+    "$date": "2026-07-25T14:26:50.290Z"
+  },
+  "status": "preuzeto",
+  "sport": "plivanje",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a64c7aa94b2b29985ec108a"
+  },
+  "kupac": "k1",
+  "proizvodId": "6a64c30794b2b29985ec0d65",
+  "proizvodNaziv": "Naocare za plivanje",
+  "kolicina": 2,
+  "cena": 2800,
+  "ukupnaCena": 5600,
+  "datum": {
+    "$date": "2026-07-25T14:26:50.290Z"
+  },
+  "status": "preuzeto",
+  "sport": "plivanje",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a64c84c94b2b29985ec11c4"
+  },
+  "kupac": "k3",
+  "proizvodId": "6a64be1394b2b29985ec0b00",
+  "proizvodNaziv": "Baletanke",
+  "kolicina": 2,
+  "cena": 3000,
+  "ukupnaCena": 6000,
+  "datum": {
+    "$date": "2026-07-25T14:29:32.436Z"
+  },
+  "status": "preuzeto",
+  "sport": "balet",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a64c84c94b2b29985ec11c5"
+  },
+  "kupac": "k3",
+  "proizvodId": "6a64bebb94b2b29985ec0b2f",
+  "proizvodNaziv": "Haljina",
+  "kolicina": 2,
+  "cena": 5000,
+  "ukupnaCena": 10000,
+  "datum": {
+    "$date": "2026-07-25T14:29:32.436Z"
+  },
+  "status": "naruceno",
+  "sport": "balet",
+  "__v": 0
+}]

@@ -1,0 +1,21 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var express_1 = __importDefault(require("express"));
+var rezervacijaControler_1 = require("../controller/rezervacijaControler");
+var rezervacijaRouter = express_1.default.Router();
+rezervacijaRouter.route("/dodajRezervaciju").post(function (req, res) { return new rezervacijaControler_1.RezervacijaController().dodajRezervaciju(req, res); });
+rezervacijaRouter.route("/rezervacijePoObjektu").post(function (req, res) { return new rezervacijaControler_1.RezervacijaController().rezervacijePoObjektu(req, res); });
+rezervacijaRouter.route("/rezervacijePoTerenu").post(function (req, res) { return new rezervacijaControler_1.RezervacijaController().rezervacijePoTerenu(req, res); });
+rezervacijaRouter.route("/rezervacijePoKorisniku").post(function (req, res) { return new rezervacijaControler_1.RezervacijaController().rezervacijePoKorisniku(req, res); });
+rezervacijaRouter.route("/promeniStatusRezervacije").post(function (req, res) { return new rezervacijaControler_1.RezervacijaController().promeniStatusRezervacije(req, res); });
+rezervacijaRouter.route("/dodajUcesnika").post(function (req, res) { return new rezervacijaControler_1.RezervacijaController().dodajUcesnika(req, res); });
+rezervacijaRouter.route("/getRezervacijaInfoID").post(function (req, res) { return new rezervacijaControler_1.RezervacijaController().getRezervacijaInfoID(req, res); });
+rezervacijaRouter.route("/getRezervacijaInfo").get(function (req, res) { return new rezervacijaControler_1.RezervacijaController().getRezervacijaInfo(req, res); });
+rezervacijaRouter.route("/kazneni").post(function (req, res) { return new rezervacijaControler_1.RezervacijaController().kazneni(req, res); });
+rezervacijaRouter.route("/promeniRezervaciju").post(function (req, res) { return new rezervacijaControler_1.RezervacijaController().promeniRezervaciju(req, res); });
+rezervacijaRouter.route("/brPotvrdjenihPoObjektu").post(function (req, res) { return new rezervacijaControler_1.RezervacijaController().brPotvrdjenihPoObjektu(req, res); });
+rezervacijaRouter.route("/zauzetostTerenaDanas").post(function (req, res) { return new rezervacijaControler_1.RezervacijaController().zauzetostTerenaDanas(req, res); });
+exports.default = rezervacijaRouter;

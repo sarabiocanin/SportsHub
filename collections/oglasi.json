@@ -1,0 +1,100 @@
+[{
+  "_id": {
+    "$oid": "6a64c4dc94b2b29985ec0ec7"
+  },
+  "rezervacijaId": "6a64c4dc94b2b29985ec0ec5",
+  "nazivObjekta": "Bazeni",
+  "adresa": "Novi Sad",
+  "terenIme": "Olimpiski bazen2",
+  "sport": "vaterpolo",
+  "datum": {
+    "$date": "2026-07-27T22:00:00.000Z"
+  },
+  "odVreme": "07:00",
+  "doVreme": "09:00",
+  "mesta": 20,
+  "rezervisao": "k1",
+  "zahtevi": [],
+  "status": "aktivan",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a64c4f394b2b29985ec0ecd"
+  },
+  "rezervacijaId": "6a64c4f394b2b29985ec0ecb",
+  "nazivObjekta": "Bazeni",
+  "adresa": "Novi Sad",
+  "terenIme": "Olimpiski bazen2",
+  "sport": "vaterpolo",
+  "datum": {
+    "$date": "2026-07-28T09:00:00.000Z"
+  },
+  "odVreme": "11:00",
+  "doVreme": "12:00",
+  "mesta": 12,
+  "rezervisao": "k1",
+  "zahtevi": [],
+  "status": "aktivan",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a64c76794b2b29985ec0f39"
+  },
+  "rezervacijaId": "6a64c76794b2b29985ec0f37",
+  "nazivObjekta": "Bazeni",
+  "adresa": "Novi Sad",
+  "terenIme": "Olimpiski bazen2",
+  "sport": "vaterpolo",
+  "datum": {
+    "$date": "2026-07-29T10:00:00.000Z"
+  },
+  "odVreme": "10:00",
+  "doVreme": "12:00",
+  "mesta": 12,
+  "rezervisao": "k1",
+  "zahtevi": [],
+  "status": "aktivan",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a64c82094b2b29985ec1127"
+  },
+  "rezervacijaId": "6a64c82094b2b29985ec1125",
+  "nazivObjekta": "Sportski centar",
+  "adresa": "Beograd",
+  "terenIme": "Teren4",
+  "sport": "tenis",
+  "datum": {
+    "$date": "2026-07-27T10:00:00.000Z"
+  },
+  "odVreme": "08:00",
+  "doVreme": "10:00",
+  "mesta": 1,
+  "rezervisao": "k3",
+  "zahtevi": [],
+  "status": "aktivan",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a64c82794b2b29985ec112d"
+  },
+  "rezervacijaId": "6a64c82794b2b29985ec112b",
+  "nazivObjekta": "Sportski centar",
+  "adresa": "Beograd",
+  "terenIme": "Teren4",
+  "sport": "tenis",
+  "datum": {
+    "$date": "2026-07-28T10:00:00.000Z"
+  },
+  "odVreme": "08:00",
+  "doVreme": "10:00",
+  "mesta": 3,
+  "rezervisao": "k3",
+  "zahtevi": [],
+  "status": "aktivan",
+  "__v": 0
+}]

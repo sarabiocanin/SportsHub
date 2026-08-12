@@ -1,0 +1,155 @@
+[{
+  "_id": {
+    "$oid": "6a36e910574522f45837e29d"
+  },
+  "username": "admin",
+  "password": "$2b$10$4Xig2Y/cL7QF0YKxpM32meMSr.1B3cmj2AjggUBTPj/uAgQq8RCa2",
+  "firstname": "Administrator",
+  "lastname": "AA",
+  "mail": "admin@gmail.com",
+  "phone": 123,
+  "type": "admin"
+},
+{
+  "_id": {
+    "$oid": "6a64bab894b2b29985ec0a25"
+  },
+  "username": "k1",
+  "password": "$2b$10$4SDjmkBMaGGX0iI0Y8l/He.qw8bcTMiD2uCOEbB7hp/rsfFYnxPDi",
+  "firstname": "Nikola",
+  "lastname": "Nikolic",
+  "mail": "nikolanikolic@gmail.com",
+  "phone": "123235",
+  "type": "sportista",
+  "photo": "https://api.dicebear.com/9.x/initials/svg?seed=k1",
+  "status": "odobreno",
+  "sports": [
+    "fudbal",
+    "kosarka",
+    "rukomet"
+  ],
+  "trener": false,
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a64baee94b2b29985ec0a2c"
+  },
+  "username": "k2",
+  "password": "$2b$10$4sMME7521bnRavY74plL7esFCWFvfORrQdHyUlibqMQKuvBQZ3jo2",
+  "firstname": "Petar",
+  "lastname": "Petrovic",
+  "mail": "petar@gmail.com",
+  "phone": "123235",
+  "type": "sportista",
+  "photo": "https://api.dicebear.com/9.x/initials/svg?seed=k2",
+  "status": "odobreno",
+  "sports": [
+    "vaterpolo",
+    "plivanje"
+  ],
+  "trener": false,
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a64bb1a94b2b29985ec0a30"
+  },
+  "username": "k3",
+  "password": "$2b$10$f4uwuU06HVXVjZA4h/KuC.glvyrQUs.Fen1tqscbq0oiOR8368oR2",
+  "firstname": "Ana",
+  "lastname": "Anic",
+  "mail": "ana@gmail.com",
+  "phone": "123235",
+  "type": "sportista",
+  "photo": "https://api.dicebear.com/9.x/initials/svg?seed=k3",
+  "status": "odobreno",
+  "sports": [
+    "balet",
+    "tenis"
+  ],
+  "trener": false,
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a64bb8394b2b29985ec0a39"
+  },
+  "username": "k4",
+  "password": "$2b$10$3VMJhm3rGV5VSM98HePAKOYNMnFOJu.8BvSvczIVNKN9JH.OAcRUu",
+  "firstname": "Masa",
+  "lastname": "Nikolic",
+  "mail": "masa@gmail.com",
+  "phone": "123235",
+  "type": "zaposleni",
+  "photo": "https://api.dicebear.com/9.x/initials/svg?seed=k4",
+  "status": "odobreno",
+  "sports": [
+    "plivanje",
+    "vaterpolo"
+  ],
+  "trener": true,
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a64bba794b2b29985ec0a42"
+  },
+  "username": "k5",
+  "password": "$2b$10$0RQH0HzM2S8gmVs6W6itle4K/TbHeUrt5TQnG.2K.9fbtBKh.hj.e",
+  "firstname": "Marko",
+  "lastname": "Nikolic",
+  "mail": "marko@gmail.com",
+  "phone": "123235",
+  "type": "zaposleni",
+  "photo": "https://api.dicebear.com/9.x/initials/svg?seed=k4",
+  "status": "odobreno",
+  "sports": [
+    "plivanje",
+    "vaterpolo"
+  ],
+  "trener": true,
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a64bbf794b2b29985ec0a4b"
+  },
+  "username": "k6",
+  "password": "$2b$10$LoY38S5sBUF6ewuEFNT3xupkFuiqbSBSckzvd3iSrSF3BzrS/NC8a",
+  "firstname": "Vlada",
+  "lastname": "Nikolic",
+  "mail": "vlada@gmail.com",
+  "phone": "123235",
+  "type": "zaposleni",
+  "photo": "https://api.dicebear.com/9.x/initials/svg?seed=k4",
+  "status": "odobreno",
+  "sports": [
+    "fudbal",
+    "odbojka",
+    "kosarka",
+    "rukomet",
+    "tenis"
+  ],
+  "trener": true,
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a64bc3894b2b29985ec0a54"
+  },
+  "username": "k7",
+  "password": "$2b$10$S.BRF1IMa1Sxr7HBVVtVWu5eydUGVWkyWT/kXalqQk2dgoACsZr/a",
+  "firstname": "Anica",
+  "lastname": "Nikolic",
+  "mail": "anica@gmail.com",
+  "phone": "123235",
+  "type": "zaposleni",
+  "photo": "https://api.dicebear.com/9.x/initials/svg?seed=k7",
+  "status": "odobreno",
+  "sports": [
+    "balet"
+  ],
+  "trener": true,
+  "__v": 0
+}]

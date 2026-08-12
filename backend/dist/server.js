@@ -1,0 +1,34 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var express_1 = __importDefault(require("express"));
+var cors_1 = __importDefault(require("cors"));
+var mongoose_1 = __importDefault(require("mongoose"));
+var userRouter_1 = __importDefault(require("./routers/userRouter"));
+var adminRouter_1 = __importDefault(require("./routers/adminRouter"));
+var objekatRouter_1 = __importDefault(require("./routers/objekatRouter"));
+var sportRouter_1 = __importDefault(require("./routers/sportRouter"));
+var porudzbinaRouter_1 = __importDefault(require("./routers/porudzbinaRouter"));
+var rezervacijaRouter_1 = __importDefault(require("./routers/rezervacijaRouter"));
+var oglasRouter_1 = __importDefault(require("./routers/oglasRouter"));
+var app = (0, express_1.default)();
+app.use((0, cors_1.default)());
+app.use(express_1.default.json({ limit: '10mb' }));
+mongoose_1.default.connect('mongodb://127.0.0.1:27017/sporthub');
+var conn = mongoose_1.default.connection;
+conn.once('open', function () {
+    console.log("DB ok");
+});
+var router = express_1.default.Router();
+router.use("/", userRouter_1.default);
+router.use("/admin", adminRouter_1.default);
+router.use("/objekat", objekatRouter_1.default);
+router.use("/sport", sportRouter_1.default);
+router.use("/porudzbine", porudzbinaRouter_1.default);
+router.use("/rezervacije", rezervacijaRouter_1.default);
+router.use("/oglasi", oglasRouter_1.default);
+app.use("/", router);
+app.get('/', function (req, res) { res.send("Hello world!"); });
+app.listen(4000, function () { return console.log("Express running on port 4000!"); });
